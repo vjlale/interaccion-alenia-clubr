@@ -43,7 +43,7 @@ export function useActiveSession() {
 
   const refetch = useCallback(async () => {
     const { data } = await supabase
-      .from("sessions")
+      .from("interaccion_sessions")
       .select("*")
       .order("created_at", { ascending: false })
       .limit(1)
@@ -62,7 +62,7 @@ export function useActiveSession() {
       .channel("sessions-active")
       .on(
         "postgres_changes",
-        { event: "*", schema: "public", table: "sessions" },
+        { event: "*", schema: "public", table: "interaccion_sessions" },
         (payload) => {
           const row = payload.new as Session | undefined;
           // Apply the incoming row immediately (no server round-trip),
@@ -104,7 +104,7 @@ export function useVotes(sessionId: string | undefined) {
       return;
     }
     const { data } = await supabase
-      .from("votes")
+      .from("interaccion_votes")
       .select("id, session_id, song_id, created_at")
       .eq("session_id", sessionId);
     setVotes((data as Vote[]) ?? []);
@@ -121,7 +121,7 @@ export function useVotes(sessionId: string | undefined) {
       .channel(`votes-${sessionId}`)
       .on(
         "postgres_changes",
-        { event: "*", schema: "public", table: "votes", filter: `session_id=eq.${sessionId}` },
+        { event: "*", schema: "public", table: "interaccion_votes", filter: `session_id=eq.${sessionId}` },
         (payload) => {
           const row = payload.new as Vote | undefined;
           const old = payload.old as { id?: string } | undefined;

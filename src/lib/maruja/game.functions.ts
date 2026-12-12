@@ -19,14 +19,14 @@ export const submitScore = createServerFn({ method: "POST" })
 
     if (data.sessionId) {
       const { data: session } = await supabaseAdmin
-        .from("sessions")
+        .from("interaccion_sessions")
         .select("id")
         .eq("id", data.sessionId)
         .maybeSingle();
       if (!session) throw new Error("Sesión inexistente");
     }
 
-    const { error } = await supabaseAdmin.from("game_scores").insert({
+    const { error } = await supabaseAdmin.from("interaccion_game_scores").insert({
       player_name: data.playerName,
       score: data.score,
       session_id: data.sessionId,
