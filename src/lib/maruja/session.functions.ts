@@ -52,7 +52,7 @@ export const createSessionFn = createServerFn({ method: "POST" })
   .handler(async ({ data }) => {
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const { data: row, error } = await supabaseAdmin
-      .from("interaccion_sessions")
+      .from("sessions")
       .insert({ status: "idle", ...data })
       .select("id")
       .single();
@@ -68,7 +68,7 @@ export const updateSessionFn = createServerFn({ method: "POST" })
   })
   .handler(async ({ data }) => {
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-    const { error } = await supabaseAdmin.from("interaccion_sessions").update(data.patch).eq("id", data.id);
+    const { error } = await supabaseAdmin.from("sessions").update(data.patch).eq("id", data.id);
     if (error) throw new Error(error.message);
     return { ok: true };
   });

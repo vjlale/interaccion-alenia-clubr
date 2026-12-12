@@ -17,7 +17,7 @@ export function useLeaderboard(sessionId: string | null | undefined) {
 
   const refetch = useCallback(async () => {
     let query = supabase
-      .from("interaccion_game_scores")
+      .from("game_scores")
       .select("*")
       .order("score", { ascending: false })
       .order("created_at", { ascending: true })
@@ -34,7 +34,7 @@ export function useLeaderboard(sessionId: string | null | undefined) {
       .channel(`game-scores-${sessionId ?? "free"}`)
       .on(
         "postgres_changes",
-        { event: "*", schema: "public", table: "interaccion_game_scores" },
+        { event: "*", schema: "public", table: "game_scores" },
         () => refetch(),
       )
       .subscribe();
