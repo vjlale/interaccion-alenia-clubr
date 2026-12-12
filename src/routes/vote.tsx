@@ -52,7 +52,7 @@ function VotePage() {
     if (!session?.id || !voterId) return;
     let cancel = false;
     (async () => {
-      const { data } = await supabase.rpc("my_vote", {
+      const { data } = await supabase.rpc("interaccion_my_vote" as any, {
         _session_id: session.id,
         _voter_id: voterId,
       });
@@ -72,7 +72,7 @@ function VotePage() {
     // Feedback inmediato: mostramos el voto y confirmamos contra el servidor.
     setMyVote(songId);
     const { error } = await supabase
-      .from("votes")
+      .from("interaccion_votes")
       .insert({ session_id: session.id, song_id: songId, voter_id: voterId });
     if (error) setMyVote(null);
     else refetch();
